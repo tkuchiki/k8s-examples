@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-client-clusterip
+  labels:
+    app: grpc-client-clusterip
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grpc-client-clusterip
+  template:
+    metadata:
+      labels:
+        app: grpc-client-clusterip
+    spec:
+      containers:
+      - name: client
+        image: k8s-sandbox-grpc-demo:latest
+        imagePullPolicy: IfNotPresent
+        command: ["/usr/local/bin/grpc-client"]
+        env:
+        - name: TARGET_ADDR
+          value: "grpc-server-clusterip.default.svc.cluster.local:50051"
+        - name: CLIENT_NAME
+          value: "clusterip-client"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-client-headless
+  labels:
+    app: grpc-client-headless
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grpc-client-headless
+  template:
+    metadata:
+      labels:
+        app: grpc-client-headless
+    spec:
+      containers:
+      - name: client
+        image: k8s-sandbox-grpc-demo:latest
+        imagePullPolicy: IfNotPresent
+        command: ["/usr/local/bin/grpc-client"]
+        env:
+        # For headless services, using dns:/// prefix allows gRPC's internal DNS resolver
+        # to fetch all A records and apply client-side load balancing (round_robin).
+        - name: TARGET_ADDR
+          value: "dns:///grpc-server-headless.default.svc.cluster.local:50051"
+        - name: CLIENT_NAME
+          value: "headless-client"

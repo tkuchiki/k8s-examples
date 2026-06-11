@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: load-generator
+  labels:
+    app: load-generator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: load-generator
+  template:
+    metadata:
+      labels:
+        app: load-generator
+    spec:
+      containers:
+      - name: load
+        image: devth/alpine-bench:latest
+        command: ["/bin/sh", "-c"]
+        # Call the endpoint every 5 seconds infinitely
+        args: ["while true; do wget -qO- http://cpu-throttling-demo:8080/work?iters=200000; sleep 1; done"]

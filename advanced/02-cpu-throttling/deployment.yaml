@@ -1,0 +1,46 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cpu-throttling-demo
+  labels:
+    app: cpu-throttling-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cpu-throttling-demo
+  template:
+    metadata:
+      labels:
+        app: cpu-throttling-demo
+    spec:
+      containers:
+      - name: demo
+        image: k8s-examples/cpu-throttling-demo:latest
+        imagePullPolicy: Never # Use local image from kind
+        ports:
+        - containerPort: 8080
+        env:
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: "otel-collector.default.svc.cluster.local:4317"
+        # Set an extremely strict CPU Limit to intentionally cause Throttling
+        resources:
+          requests:
+            cpu: "10m"
+            memory: "50Mi"
+          limits:
+            cpu: "20m" # Extremely strict limit (0.02 CPU)
+            memory: "100Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cpu-throttling-demo
+spec:
+  selector:
+    app: cpu-throttling-demo
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP

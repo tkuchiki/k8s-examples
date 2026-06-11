@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-server
+  labels:
+    app: grpc-server
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: grpc-server
+  template:
+    metadata:
+      labels:
+        app: grpc-server
+    spec:
+      containers:
+      - name: server
+        image: k8s-sandbox-grpc-demo:latest
+        imagePullPolicy: IfNotPresent
+        command: ["/usr/local/bin/grpc-server"]
+        ports:
+        - containerPort: 50051
+          name: grpc
+        readinessProbe:
+          exec:
+            command: ["/bin/grpc_health_probe", "-addr=:50051"]
+          initialDelaySeconds: 1
+          periodSeconds: 2
+        # Without this, scaling down endpoints will immediately start dropping packets at pod level,
+        # but the purpose of this demo is to show iptables routing delay. A preStop ensures
+        # the pod keeps receiving connections while kube-proxy updates iptables.
+        lifecycle:
+          preStop:
+            exec:
+              command: ["/bin/sleep", "10"]

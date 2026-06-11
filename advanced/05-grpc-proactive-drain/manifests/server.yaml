@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-server-drain
+  labels:
+    app: grpc-server-drain
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: grpc-server-drain
+  template:
+    metadata:
+      labels:
+        app: grpc-server-drain
+    spec:
+      containers:
+      - name: server
+        image: k8s-sandbox-grpc-drain:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 50051
+          name: grpc
+        - containerPort: 8080
+          name: http-control
+        readinessProbe:
+          exec:
+            command: ["/bin/grpc_health_probe", "-addr=:50051"]
+          initialDelaySeconds: 5
+          periodSeconds: 2
+        
+        # PROACTIVE DRAIN HOOK:
+        # Before shutting down, we hit the /drain endpoint.
+        # This tells the server to start returning NOT_SERVING via the gRPC Health Protocol.
+        # Connected clients with healthCheckConfig will instantly drop us from their routing pool.
+        # The 10s sleep exists so we don't sever the active TCP connections while iptables updates.
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - "/bin/sh"
+              - "-c"
+              - "curl -s -X POST http://localhost:8080/drain && echo 'Draining' && sleep 10"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grpc-server-drain-svc
+  labels:
+    app: grpc-server-drain
+spec:
+  # Proactive draining works best with Headless Services and client-side load balancing
+  clusterIP: None
+  ports:
+  - port: 50051
+    name: grpc
+    targetPort: 50051
+  selector:
+    app: grpc-server-drain

@@ -1,0 +1,52 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-server-good
+  labels:
+    app: grpc-server-good
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: grpc-server-good
+  template:
+    metadata:
+      labels:
+        app: grpc-server-good
+    spec:
+      containers:
+      - name: server
+        image: k8s-sandbox-grpc-graceful:latest
+        imagePullPolicy: IfNotPresent
+        command: ["/usr/local/bin/grpc-server"]
+        env:
+        - name: ENABLE_GRACEFUL_SHUTDOWN
+          value: "true"
+        ports:
+        - containerPort: 50051
+          name: grpc
+        readinessProbe:
+          exec:
+            command: ["/bin/grpc_health_probe", "-addr=:50051"]
+          initialDelaySeconds: 1
+          periodSeconds: 2
+        # Good configuration uses preStop to give kube-proxy time to update iptables
+        lifecycle:
+          preStop:
+            exec:
+              command: ["/bin/sleep", "10"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grpc-server-good-svc
+  labels:
+    app: grpc-server-good
+spec:
+  ports:
+  - port: 50051
+    name: grpc
+    targetPort: 50051
+  selector:
+    app: grpc-server-good
+  type: ClusterIP

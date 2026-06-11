@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-client-fragile-to-fragile
+  labels:
+    app: grpc-client-fragile-to-fragile
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grpc-client-fragile-to-fragile
+  template:
+    metadata:
+      labels:
+        app: grpc-client-fragile-to-fragile
+    spec:
+      containers:
+      - name: client
+        image: k8s-sandbox-grpc-graceful:latest
+        imagePullPolicy: IfNotPresent
+        command: ["/usr/local/bin/grpc-client"]
+        env:
+        - name: TARGET_ADDR
+          value: "grpc-server-bad-svc.default.svc.cluster.local:50051"
+        - name: CLIENT_NAME
+          value: "fragile-client (bad-server)"
+        - name: ENABLE_RETRY_POLICY
+          value: "false"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-client-robust-to-fragile
+  labels:
+    app: grpc-client-robust-to-fragile
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grpc-client-robust-to-fragile
+  template:
+    metadata:
+      labels:
+        app: grpc-client-robust-to-fragile
+    spec:
+      containers:
+      - name: client
+        image: k8s-sandbox-grpc-graceful:latest
+        imagePullPolicy: IfNotPresent
+        command: ["/usr/local/bin/grpc-client"]
+        env:
+        - name: TARGET_ADDR
+          value: "grpc-server-good-svc.default.svc.cluster.local:50051"
+        - name: CLIENT_NAME
+          value: "fragile-client (good-server)"
+        - name: ENABLE_RETRY_POLICY
+          value: "false"
+
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-client-robust-to-robust
+  labels:
+    app: grpc-client-robust-to-robust
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grpc-client-robust-to-robust
+  template:
+    metadata:
+      labels:
+        app: grpc-client-robust-to-robust
+    spec:
+      containers:
+      - name: client
+        image: k8s-sandbox-grpc-graceful:latest
+        imagePullPolicy: IfNotPresent
+        command: ["/usr/local/bin/grpc-client"]
+        env:
+        - name: TARGET_ADDR
+          value: "grpc-server-good-svc.default.svc.cluster.local:50051"
+        - name: CLIENT_NAME
+          value: "robust-client (good-server)"
+        - name: ENABLE_RETRY_POLICY
+          value: "true"

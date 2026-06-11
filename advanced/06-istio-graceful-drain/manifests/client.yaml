@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-client-istio
+  namespace: default
+  labels:
+    app: grpc-client-istio
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grpc-client-istio
+  template:
+    metadata:
+      labels:
+        app: grpc-client-istio
+    spec:
+      containers:
+        - name: client
+          image: k8s-sandbox-istio-drain:latest
+          imagePullPolicy: IfNotPresent
+          command: ["/usr/local/bin/grpc-client"]
+          env:
+            - name: TARGET_ADDR
+              value: "grpc-server-istio-svc.default.svc.cluster.local:50051"

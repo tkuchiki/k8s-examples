@@ -1,0 +1,30 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: grpc-server-clusterip
+  labels:
+    app: grpc-server
+spec:
+  ports:
+  - port: 50051
+    name: grpc
+    targetPort: 50051
+  selector:
+    app: grpc-server
+  type: ClusterIP
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grpc-server-headless
+  labels:
+    app: grpc-server
+spec:
+  clusterIP: None
+  ports:
+  - port: 50051
+    name: grpc
+    targetPort: 50051
+  selector:
+    app: grpc-server

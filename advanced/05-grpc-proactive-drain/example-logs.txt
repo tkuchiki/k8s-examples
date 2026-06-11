@@ -1,0 +1,220 @@
+2026/03/06 04:51:59 ✅ [OK] Seq: 6470, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:51:59 ✅ [OK] Seq: 6471, Target: grpc-server-drain-d9cbbd85f-znmfh
+2026/03/06 04:51:59 ✅ [OK] Seq: 6472, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:51:59 ✅ [OK] Seq: 6473, Target: grpc-server-drain-d9cbbd85f-znmfh
+2026/03/06 04:51:59 ✅ [OK] Seq: 6474, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:00 ✅ [OK] Seq: 6475, Target: grpc-server-drain-d9cbbd85f-znmfh
+2026/03/06 04:52:00 ✅ [OK] Seq: 6476, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:00 ✅ [OK] Seq: 6477, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:00 ✅ [OK] Seq: 6478, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:00 ✅ [OK] Seq: 6479, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:01 ✅ [OK] Seq: 6480, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:01 ✅ [OK] Seq: 6481, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:01 ✅ [OK] Seq: 6482, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:01 ✅ [OK] Seq: 6483, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:01 ✅ [OK] Seq: 6484, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:02 ✅ [OK] Seq: 6485, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:02 ✅ [OK] Seq: 6486, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:02 ✅ [OK] Seq: 6487, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:02 ✅ [OK] Seq: 6488, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:02 ✅ [OK] Seq: 6489, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:03 ✅ [OK] Seq: 6490, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:03 ✅ [OK] Seq: 6491, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:03 ✅ [OK] Seq: 6492, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:03 ✅ [OK] Seq: 6493, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:03 ✅ [OK] Seq: 6494, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:04 ✅ [OK] Seq: 6495, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:04 ✅ [OK] Seq: 6496, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:04 ✅ [OK] Seq: 6497, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:04 [core][Channel #1 SubChannel #34] Subchannel Connectivity change to IDLE
+2026/03/06 04:52:04 [core][Channel #1 SubChannel #34] Subchannel Connectivity change to CONNECTING
+2026/03/06 04:52:04 [core][Channel #1 SubChannel #34] Subchannel picks a new address "10.244.2.61:50051" to connect
+2026/03/06 04:52:04 [core]Creating new client transport to "{Addr: \"10.244.2.61:50051\", ServerName: \"grpc-server-drain-svc.default.svc.cluster.local:50051\", }": connection error: desc = "transport: Error while dialing: dial tcp 10.244.2.61:50051: connect: connection refused"
+2026/03/06 04:52:04 [core][Channel #1 SubChannel #34] Subchannel Connectivity change to TRANSIENT_FAILURE, last error: connection error: desc = "transport: Error while dialing: dial tcp 10.244.2.61:50051: connect: connection refused"
+2026/03/06 04:52:04 [transport][client-transport 0x4000228008] loopyWriter exiting with error: finished processing active streams while in draining mode
+2026/03/06 04:52:04 [transport][client-transport 0x4000228008] Closing: connection error: desc = "error reading from server: read tcp 10.244.2.53:56620->10.244.2.61:50051: use of closed network connection"
+2026/03/06 04:52:04 WARNING: [core] [Channel #1 SubChannel #34] grpc: addrConn.createTransport failed to connect to {Addr: "10.244.2.61:50051", ServerName: "grpc-server-drain-svc.default.svc.cluster.local:50051", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 10.244.2.61:50051: connect: connection refused"
+2026/03/06 04:52:04 WARNING: [core] [Channel #1 SubChannel #34] grpc: addrConn.createTransport failed to connect to {Addr: "10.244.2.61:50051", ServerName: "grpc-server-drain-svc.default.svc.cluster.local:50051", }. Err: connection error: desc = "transport: Error while dialing: dial tcp 10.244.2.61:50051: connect: connection refused"
+2026/03/06 04:52:04 [core][Channel #1] Resolver state updated: {
+  "Addresses": [
+    {
+      "Addr": "10.244.2.62:50051",
+      "ServerName": "",
+      "Attributes": null,
+      "BalancerAttributes": null,
+      "Metadata": null
+    },
+    {
+      "Addr": "10.244.1.64:50051",
+      "ServerName": "",
+      "Attributes": null,
+      "BalancerAttributes": null,
+      "Metadata": null
+    },
+    {
+      "Addr": "10.244.1.65:50051",
+      "ServerName": "",
+      "Attributes": null,
+      "BalancerAttributes": null,
+      "Metadata": null
+    }
+  ],
+  "Endpoints": [
+    {
+      "Addresses": [
+        {
+          "Addr": "10.244.2.62:50051",
+          "ServerName": "",
+          "Attributes": null,
+          "BalancerAttributes": null,
+          "Metadata": null
+        }
+      ],
+      "Attributes": null
+    },
+    {
+      "Addresses": [
+        {
+          "Addr": "10.244.1.64:50051",
+          "ServerName": "",
+          "Attributes": null,
+          "BalancerAttributes": null,
+          "Metadata": null
+        }
+      ],
+      "Attributes": null
+    },
+    {
+      "Addresses": [
+        {
+          "Addr": "10.244.1.65:50051",
+          "ServerName": "",
+          "Attributes": null,
+          "BalancerAttributes": null,
+          "Metadata": null
+        }
+      ],
+      "Attributes": null
+    }
+  ],
+  "ServiceConfig": null,
+  "Attributes": null
+} ()
+2026/03/06 04:52:04 [pick-first-leaf-lb][pick-first-leaf-lb 0x400016a360] Received new config {
+  "shuffleAddressList": false
+}, resolver state {
+  "Addresses": null,
+  "Endpoints": [
+    {
+      "Addresses": [
+        {
+          "Addr": "10.244.1.65:50051",
+          "ServerName": "",
+          "Attributes": null,
+          "BalancerAttributes": null,
+          "Metadata": null
+        }
+      ],
+      "Attributes": null
+    }
+  ],
+  "ServiceConfig": null,
+  "Attributes": {
+    "\u003c%!p(pickfirst.enableHealthListenerKeyType={})\u003e": "\u003c%!p(bool=true)\u003e"
+  }
+}
+2026/03/06 04:52:04 [core][Channel #1 SubChannel #36] Subchannel created
+2026/03/06 04:52:04 [pick-first-leaf-lb][pick-first-leaf-lb 0x400016a900] Received new config {
+  "shuffleAddressList": false
+}, resolver state {
+  "Addresses": null,
+  "Endpoints": [
+    {
+      "Addresses": [
+        {
+          "Addr": "10.244.2.62:50051",
+          "ServerName": "",
+          "Attributes": null,
+          "BalancerAttributes": null,
+          "Metadata": null
+        }
+      ],
+      "Attributes": null
+    }
+  ],
+  "ServiceConfig": null,
+  "Attributes": {
+    "\u003c%!p(pickfirst.enableHealthListenerKeyType={})\u003e": "\u003c%!p(bool=true)\u003e"
+  }
+}
+2026/03/06 04:52:04 [core][Channel #1 SubChannel #37] Subchannel created
+2026/03/06 04:52:04 [pick-first-leaf-lb][pick-first-leaf-lb 0x400016a7e0] Received new config {
+  "shuffleAddressList": false
+}, resolver state {
+  "Addresses": null,
+  "Endpoints": [
+    {
+      "Addresses": [
+        {
+          "Addr": "10.244.1.64:50051",
+          "ServerName": "",
+          "Attributes": null,
+          "BalancerAttributes": null,
+          "Metadata": null
+        }
+      ],
+      "Attributes": null
+    }
+  ],
+  "ServiceConfig": null,
+  "Attributes": {
+    "\u003c%!p(pickfirst.enableHealthListenerKeyType={})\u003e": "\u003c%!p(bool=true)\u003e"
+  }
+}
+2026/03/06 04:52:04 [core][Channel #1 SubChannel #31] Subchannel Connectivity change to SHUTDOWN
+2026/03/06 04:52:04 [core][Channel #1 SubChannel #31] Subchannel deleted
+2026/03/06 04:52:04 [transport][client-transport 0x4000228248] GracefulClose called
+2026/03/06 04:52:04 [core][Channel #1 SubChannel #34] Subchannel Connectivity change to SHUTDOWN
+2026/03/06 04:52:04 [core][Channel #1 SubChannel #34] Subchannel deleted
+2026/03/06 04:52:04 [core][Channel #1 SubChannel #36] Subchannel Connectivity change to CONNECTING
+2026/03/06 04:52:04 [core][Channel #1 SubChannel #36] Subchannel picks a new address "10.244.1.65:50051" to connect
+2026/03/06 04:52:04 [core][Channel #1 SubChannel #37] Subchannel Connectivity change to CONNECTING
+2026/03/06 04:52:04 [core][Channel #1 SubChannel #37] Subchannel picks a new address "10.244.2.62:50051" to connect
+2026/03/06 04:52:04 [transport][client-transport 0x4000228248] loopyWriter exiting with error: finished processing active streams while in draining mode
+2026/03/06 04:52:04 [transport][client-transport 0x4000228248] Closing: connection error: desc = "error reading from server: read tcp 10.244.2.53:58744->10.244.2.60:50051: use of closed network connection"
+2026/03/06 04:52:04 [core][Channel #1 SubChannel #36] Subchannel Connectivity change to READY
+2026/03/06 04:52:04 [pick-first-leaf-lb][pick-first-leaf-lb 0x400016a360] SubConn 0x4000140320 reported connectivity state READY. Registering health listener.
+2026/03/06 04:52:04 [core][Channel #1 SubChannel #37] Subchannel Connectivity change to READY
+2026/03/06 04:52:04 [pick-first-leaf-lb][pick-first-leaf-lb 0x400016a900] SubConn 0x40001404b0 reported connectivity state READY. Registering health listener.
+2026/03/06 04:52:04 ✅ [OK] Seq: 6498, Target: grpc-server-drain-6c965cd56f-vq422
+2026/03/06 04:52:04 ✅ [OK] Seq: 6499, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:05 ✅ [OK] Seq: 6500, Target: grpc-server-drain-6c965cd56f-6t2bk
+2026/03/06 04:52:05 ✅ [OK] Seq: 6501, Target: grpc-server-drain-6c965cd56f-vq422
+2026/03/06 04:52:05 ✅ [OK] Seq: 6502, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:05 ✅ [OK] Seq: 6503, Target: grpc-server-drain-6c965cd56f-6t2bk
+2026/03/06 04:52:05 ✅ [OK] Seq: 6504, Target: grpc-server-drain-6c965cd56f-vq422
+2026/03/06 04:52:06 ✅ [OK] Seq: 6505, Target: grpc-server-drain-d9cbbd85f-4vx2s
+2026/03/06 04:52:06 ✅ [OK] Seq: 6506, Target: grpc-server-drain-6c965cd56f-6t2bk
+2026/03/06 04:52:06 ✅ [OK] Seq: 6507, Target: grpc-server-drain-6c965cd56f-vq422
+2026/03/06 04:52:06 ✅ [OK] Seq: 6508, Target: grpc-server-drain-6c965cd56f-6t2bk
+2026/03/06 04:52:06 ✅ [OK] Seq: 6509, Target: grpc-server-drain-6c965cd56f-vq422
+2026/03/06 04:52:07 ✅ [OK] Seq: 6510, Target: grpc-server-drain-6c965cd56f-6t2bk
+2026/03/06 04:52:07 ✅ [OK] Seq: 6511, Target: grpc-server-drain-6c965cd56f-vq422
+2026/03/06 04:52:07 ✅ [OK] Seq: 6512, Target: grpc-server-drain-6c965cd56f-6t2bk
+2026/03/06 04:52:07 ✅ [OK] Seq: 6513, Target: grpc-server-drain-6c965cd56f-vq422
+2026/03/06 04:52:07 ✅ [OK] Seq: 6514, Target: grpc-server-drain-6c965cd56f-6t2bk
+2026/03/06 04:52:08 ✅ [OK] Seq: 6515, Target: grpc-server-drain-6c965cd56f-vq422
+2026/03/06 04:52:08 ✅ [OK] Seq: 6516, Target: grpc-server-drain-6c965cd56f-6t2bk
+2026/03/06 04:52:08 ✅ [OK] Seq: 6517, Target: grpc-server-drain-6c965cd56f-vq422
+2026/03/06 04:52:08 ✅ [OK] Seq: 6518, Target: grpc-server-drain-6c965cd56f-6t2bk
+2026/03/06 04:52:08 ✅ [OK] Seq: 6519, Target: grpc-server-drain-6c965cd56f-vq422
+2026/03/06 04:52:09 ✅ [OK] Seq: 6520, Target: grpc-server-drain-6c965cd56f-6t2bk
+2026/03/06 04:52:09 ✅ [OK] Seq: 6521, Target: grpc-server-drain-6c965cd56f-vq422
+2026/03/06 04:52:09 ✅ [OK] Seq: 6522, Target: grpc-server-drain-6c965cd56f-6t2bk
+2026/03/06 04:52:09 ✅ [OK] Seq: 6523, Target: grpc-server-drain-6c965cd56f-vq422
+2026/03/06 04:52:09 ✅ [OK] Seq: 6524, Target: grpc-server-drain-6c965cd56f-6t2bk
+2026/03/06 04:52:10 ✅ [OK] Seq: 6525, Target: grpc-server-drain-6c965cd56f-vq422
+2026/03/06 04:52:10 ✅ [OK] Seq: 6526, Target: grpc-server-drain-6c965cd56f-6t2bk
+2026/03/06 04:52:10 ✅ [OK] Seq: 6527, Target: grpc-server-drain-6c965cd56f-vq422
+2026/03/06 04:52:10 ✅ [OK] Seq: 6528, Target: grpc-server-drain-6c965cd56f-6t2bk
+2026/03/06 04:52:10 ✅ [OK] Seq: 6529, Target: grpc-server-drain-6c965cd56f-vq422

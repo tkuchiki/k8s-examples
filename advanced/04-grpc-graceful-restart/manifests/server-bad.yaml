@@ -1,0 +1,48 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-server-bad
+  labels:
+    app: grpc-server-bad
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: grpc-server-bad
+  template:
+    metadata:
+      labels:
+        app: grpc-server-bad
+    spec:
+      containers:
+      - name: server
+        image: k8s-sandbox-grpc-graceful:latest
+        imagePullPolicy: IfNotPresent
+        command: ["/usr/local/bin/grpc-server"]
+        env:
+        - name: ENABLE_GRACEFUL_SHUTDOWN
+          value: "false"
+        ports:
+        - containerPort: 50051
+          name: grpc
+        readinessProbe:
+          exec:
+            command: ["/bin/grpc_health_probe", "-addr=:50051"]
+          initialDelaySeconds: 1
+          periodSeconds: 2
+        # NO preStop hook for bad configuration
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: grpc-server-bad-svc
+  labels:
+    app: grpc-server-bad
+spec:
+  ports:
+  - port: 50051
+    name: grpc
+    targetPort: 50051
+  selector:
+    app: grpc-server-bad
+  type: ClusterIP

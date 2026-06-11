@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package echo;
+
+option go_package = "github.com/tkuchiki/k8s-examples/advanced/03-iptables-delay/grpc-demo/app/proto";
+
+service EchoService {
+  rpc Ping (PingRequest) returns (PingResponse) {}
+}
+
+message PingRequest {
+  string message = 1;
+}
+
+message PingResponse {
+  string server_hostname = 1;
+  string message = 2;
+}

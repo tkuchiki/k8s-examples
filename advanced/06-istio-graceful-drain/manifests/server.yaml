@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-server-istio
+  namespace: default
+  labels:
+    app: grpc-server-istio
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: grpc-server-istio
+  template:
+    metadata:
+      labels:
+        app: grpc-server-istio
+    spec:
+      containers:
+        - name: server
+          image: k8s-sandbox-istio-drain:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 50051
+              name: grpc
+          readinessProbe:
+            exec:
+              command: ["/bin/grpc_health_probe", "-addr=:50051"]
+            initialDelaySeconds: 5
+            periodSeconds: 2
+          lifecycle:
+            preStop:
+              exec:
+                command: ["/bin/sh", "-c", "sleep 10"]

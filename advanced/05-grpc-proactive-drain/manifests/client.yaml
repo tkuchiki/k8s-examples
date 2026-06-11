@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: grpc-client-drain
+  labels:
+    app: grpc-client-drain
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: grpc-client-drain
+  template:
+    metadata:
+      labels:
+        app: grpc-client-drain
+    spec:
+      containers:
+      - name: client
+        image: k8s-sandbox-grpc-drain:latest
+        imagePullPolicy: IfNotPresent
+        command: ["/usr/local/bin/grpc-client"]
+        env:
+        # dns:/// prefix enables gRPC's internal DNS resolver and Load Balancer
+        - name: TARGET_ADDR
+          value: "dns:///grpc-server-drain-svc.default.svc.cluster.local:50051"
